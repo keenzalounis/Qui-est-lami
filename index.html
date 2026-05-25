@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qui est l'Ami ?</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="card">
+    <h1>Qui est l'Ami ?</h1>
+
+    <!-- ===== PHASE 1 : Connexion / Création de salon ===== -->
+    <div id="phase-login">
+        <p>Rejoignez ou créez un salon avec vos amis.</p>
+        <input type="text" id="pseudo" placeholder="Votre pseudo (ex: 67personne)">
+        <input type="password" id="password" placeholder="Nom secret du salon">
+        <button onclick="performAction('create')">Créer votre salon</button>
+        <button onclick="performAction('join')" class="btn-secondary">Rejoiniez le salon de votre ami</button>
+    </div>
+
+    <!-- ===== PHASE 2 : Salon d'attente ===== -->
+    <div id="phase-waiting" class="hidden">
+        <h2>Salon d'attente</h2>
+        <p>Joueurs connectés : <span id="player-count">0</span></p>
+        <ul id="player-list"></ul>
+        <p id="waiting-msg" class="text-muted">En attente de 2 joueurs minimum...</p>
+        <button id="btn-start" onclick="performAction('start')" class="hidden">Lancer la partie</button>
+    </div>
+
+    <!-- ===== PHASE 3 : Écriture des anecdotes ===== -->
+    <div id="phase-writing" class="hidden">
+        <h2>Phase d'écriture</h2>
+        <p>Rédigez une anecdote. Les autres devront deviner que c'est vous !</p>
+        <div class="anecdote-box">J'ai déjà...</div>
+        <input type="text" id="anecdote" placeholder="...mangé un insecte par accident.">
+        <button id="btn-submit-anecdote" onclick="submitAnecdote()">Envoyer</button>
+        <p id="writing-status" class="text-muted"></p>
+    </div>
+
+    <!-- ===== PHASE 4 : Vote pour deviner l'auteur ===== -->
+    <div id="phase-voting" class="hidden">
+        <h2>À qui est cette anecdote ?</h2>
+        
+        <div class="anecdote-box">
+            « J'ai déjà <span id="current-anecdote-text"></span> »
+        </div>
+        
+        <div id="vote-container">
+            <p>Vous soupçonnez qui? :</p>
+            <div id="vote-buttons" class="grid-buttons"></div>
+        </div>
+        
+        <p id="vote-status" class="hidden text-muted"></p>
+    </div>
+
+    <!-- ===== PHASE 5 : Révélation du résultat du vote ===== -->
+    <div id="phase-reveal" class="hidden">
+        <h2>Révélation !</h2>
+        <div class="anecdote-box">« J'ai déjà <span id="reveal-anecdote-text"></span> »</div>
+        <h3 class="author-reveal">Auteur : <span id="reveal-author"></span></h3>
+        <ul id="reveal-votes-list"></ul>
+        <button onclick="performAction('next')">Anecdote suivante</button>
+    </div>
+
+    <!-- ===== PHASE 6 : Classement final ===== -->
+    <div id="phase-results" class="hidden">
+        <h2>Classement Final</h2>
+        <ul id="results-list"></ul>
+        <button onclick="performAction('reset')">Rejouer (Nouveau salon)</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

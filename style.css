@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap');
+
+:root {
+    --primary: #6366f1;
+    --primary-glow: #818cf8;
+    --primary-hover: #4f46e5;
+    --secondary: #ec4899;
+    --secondary-glow: #f472b6;
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --bg-glass: rgba(255, 255, 255, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.6);
+    --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --glow-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-dark);
+    padding: 20px;
+    
+    /* Fallback gradient */
+    background: linear-gradient(-45deg, #e0e7ff, #fce7f3, #dbeafe, #ede9fe);
+    background-size: 400% 400%;
+    
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Layer 1: Slow panning gradient */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: slowPan 28s infinite alternate ease-in-out;
+    z-index: -3;
+    pointer-events: none;
+}
+
+/* Layer 2: Moving orbs with blur */
+body::after {
+    content: "";
+    position: fixed;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle at 20% 80%, rgba(129, 140, 248, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+    filter: blur(60px);
+    animation: orbFloat 22s infinite alternate ease-in-out;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Layer 3: Animated grain/noise texture */
+.grain-overlay {
+    display: none; /* Hide since we'll apply via pseudo */
+}
+
+body {
+    position: relative;
+}
+
+
+body {
+    background-image: 
+        repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,0.02) 0px, transparent 1px),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 6px);
+    background-blend-mode: overlay;
+    animation: grainDrift 0.8s steps(10) infinite;
+}
+
+@keyframes slowPan {
+    0% { transform: translate(0%, 0%) rotate(0deg); }
+    100% { transform: translate(-10%, -8%) rotate(2deg); }
+}
+
+@keyframes orbFloat {
+    0% { transform: translate(0%, 0%) scale(1); opacity: 0.6; }
+    100% { transform: translate(8%, 10%) scale(1.1); opacity: 1; }
+}
+
+@keyframes grainDrift {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 10px 10px, 5px 5px; }
+}
+
+
+.card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--border-glass);
+    border-radius: 32px;
+    padding: 3rem 2.5rem;
+    box-shadow: var(--card-shadow), var(--glow-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: var(--transition-smooth);
+    position: relative;
+    z-index: 10;
+}
+
+.card:hover {
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3), 0 0 40px rgba(99, 102, 241, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    transform: translateY(-4px);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography with animated shine */
+h1 {
+    font-weight: 800;
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--primary));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    animation: titleShine 8s ease infinite;
+}
+
+@keyframes titleShine {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    letter-spacing: -0.01em;
+}
+
+p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Inputs with depth */
+input {
+    width: 100%;
+    padding: 16px 20px;
+    margin-bottom: 1.2rem;
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-dark);
+    transition: var(--transition-smooth);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 0 0 0 rgba(99, 102, 241, 0);
+    backdrop-filter: blur(4px);
+}
+
+input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--primary);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 0 0 6px rgba(99, 102, 241, 0.15);
+    transform: scale(1.01);
+}
+
+input::placeholder {
+    color: var(--text-light);
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* Buttons with light sweep effect */
+button {
+    width: 100%;
+    background: linear-gradient(145deg, var(--primary), #7c85f3);
+    color: white;
+    border: none;
+    padding: 16px 20px;
+    border-radius: 18px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    margin-bottom: 0.8rem;
+    box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.4), 0 0 0 0 rgba(236, 72, 153, 0);
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 28px -8px rgba(99, 102, 241, 0.5), 0 0 20px rgba(236, 72, 153, 0.3);
+    background: linear-gradient(145deg, var(--primary-hover), #8b93f5);
+}
+
+button:hover::after {
+    left: 100%;
+}
+
+button:active {
+    transform: translateY(0px) scale(0.99);
+    box-shadow: 0 4px 12px -4px rgba(99, 102, 241, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text-dark);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(4px);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255,255,255,0.8);
+    color: var(--primary);
+}
+
+.btn-secondary::after {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Lists with hover interaction */
+ul {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+li {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    margin-bottom: 0.7rem;
+    padding: 14px 20px;
+    border-radius: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    transition: var(--transition-smooth);
+}
+
+li:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateX(4px);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Anecdote box with glow */
+.anecdote-box {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+    backdrop-filter: blur(8px);
+    padding: 2rem 1.8rem;
+    border-radius: 24px;
+    margin: 1.8rem 0;
+    position: relative;
+    box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: var(--transition-smooth);
+}
+
+.anecdote-box:hover {
+    box-shadow: 0 15px 35px -10px rgba(99, 102, 241, 0.2), inset 0 0 0 1px rgba(255,255,255,1);
+}
+
+.anecdote-box::before {
+    content: "“";
+    font-size: 5rem;
+    color: rgba(99, 102, 241, 0.15);
+    position: absolute;
+    top: -15px;
+    left: 15px;
+    font-family: 'Georgia', serif;
+    line-height: 1;
+}
+
+.author-reveal {
+    font-size: 1.8rem;
+    background: linear-gradient(145deg, var(--secondary), #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Grid buttons */
+.grid-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 1.8rem;
+}
+
+.grid-buttons button {
+    margin-bottom: 0;
+    font-size: 1rem;
+    padding: 14px 12px;
+    border-radius: 16px;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .card {
+        padding: 2.2rem 1.5rem;
+        border-radius: 28px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    .grid-buttons {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .anecdote-box {
+        font-size: 1.2rem;
+        padding: 1.5rem;
+    }
+    .author-reveal {
+        font-size: 1.5rem;
+    }
+}
